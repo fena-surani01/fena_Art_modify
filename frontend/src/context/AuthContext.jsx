@@ -1,26 +1,27 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axiosClient from '../api/axiosClient';
+import { tokenKey, userKey } from '../api/authStorage';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() => {
-        const savedUser = localStorage.getItem('fenaria_user');
+        const savedUser = localStorage.getItem(userKey());
         return savedUser ? JSON.parse(savedUser) : null;
     });
-    const [token, setToken] = useState(() => localStorage.getItem('fenaria_token') || null);
+    const [token, setToken] = useState(() => localStorage.getItem(tokenKey()) || null);
     const [loading, setLoading] = useState(true);
 
     // Verify token on initial load
     useEffect(() => {
         const verifyAuth = async () => {
-            const savedToken = localStorage.getItem('fenaria_token');
+            const savedToken = localStorage.getItem(tokenKey());
             if (savedToken) {
                 try {
                     const response = await axiosClient.get('/auth/me');
                     if (response.data.success) {
                         setUser(response.data.user);
-                        localStorage.setItem('fenaria_user', JSON.stringify(response.data.user));
+                        localStorage.setItem(userKey(), JSON.stringify(response.data.user));
                     }
                 } catch (err) {
                     console.warn('Session expired or invalid token:', err.message);
@@ -32,16 +33,16 @@ export const AuthProvider = ({ children }) => {
         verifyAuth();
     }, []);
 
-    // Customer Login
-    const login = async (email, password) => {
+    // Login for every portal: role is 'customer' (shop) or 'admin' / 'artist' (admin panel)
+    const login = async (email, password, role = 'customer') => {
         try {
-            const response = await axiosClient.post('/auth/login', { email, password });
+            const response = await axiosClient.post('/auth/login', { email, password, role });
             if (response.data.success) {
                 const { token: newToken, user: newUser } = response.data;
                 setToken(newToken);
                 setUser(newUser);
-                localStorage.setItem('fenaria_token', newToken);
-                localStorage.setItem('fenaria_user', JSON.stringify(newUser));
+                localStorage.setItem(tokenKey(), newToken);
+                localStorage.setItem(userKey(), JSON.stringify(newUser));
                 return { success: true, user: newUser };
             }
             return { success: false, message: response.data.message || 'Login failed' };
@@ -56,12 +57,8 @@ export const AuthProvider = ({ children }) => {
         try {
             const response = await axiosClient.post('/auth/register', userData);
             if (response.data.success) {
-                const { token: newToken, user: newUser } = response.data;
-                setToken(newToken);
-                setUser(newUser);
-                localStorage.setItem('fenaria_token', newToken);
-                localStorage.setItem('fenaria_user', JSON.stringify(newUser));
-                return { success: true, user: newUser };
+                // Registration does not sign in; the user goes to /login next
+                return { success: true, message: response.data.message };
             }
             return { success: false, message: response.data.message || 'Registration failed' };
         } catch (error) {
@@ -81,8 +78,8 @@ export const AuthProvider = ({ children }) => {
         } finally {
             setUser(null);
             setToken(null);
-            localStorage.removeItem('fenaria_token');
-            localStorage.removeItem('fenaria_user');
+            localStorage.removeItem(tokenKey());
+            localStorage.removeItem(userKey());
         }
     };
 

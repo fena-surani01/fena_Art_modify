@@ -38,4 +38,15 @@ const verifyToken = async (req, res, next) => {
     }
 };
 
-module.exports = { verifyToken };
+// Use after verifyToken: allow only the given roles, e.g. requireRole('admin')
+const requireRole = (...roles) => (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+        return res.status(403).json({
+            success: false,
+            message: 'Access denied.'
+        });
+    }
+    next();
+};
+
+module.exports = { verifyToken, requireRole };

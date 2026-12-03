@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fenaria — Modern UI Concept</title>
+<!-- Design concept only: not wired to the app. Images load from ../frontend/public/images/arts/ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root {
+    --ink: #111111;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --line: #e7e5e4;
+    --paper: #faf9f7;
+    --card: #ffffff;
+    --accent: #c2410c;        /* terracotta: warm, "art studio" */
+    --accent-soft: #fff1e8;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(17, 17, 17, 0.06);
+    --shadow-lg: 0 24px 60px rgba(17, 17, 17, 0.14);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --hand: 'Caveat', cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+.container { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.section { padding: 96px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+.section-title em { font-style: italic; color: var(--accent); }
+.link-arrow { font-weight: 600; font-size: 0.95rem; display: inline-flex; gap: 8px; align-items: center; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.link-arrow:hover { color: var(--accent); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(17,17,17,.2); }
+.btn-ghost { border: 1px solid var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+
+/* ---------- Navbar ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(250, 249, 247, 0.8); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
+.nav.scrolled { border-color: var(--line); background: rgba(250, 249, 247, 0.92); }
+.nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { font-family: var(--hand); font-size: 2rem; line-height: 1; }
+.nav-links { display: flex; gap: 34px; font-size: 0.92rem; font-weight: 500; }
+.nav-links a { position: relative; color: var(--ink-2); padding: 6px 0; }
+.nav-links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--ink); transition: width .25s; }
+.nav-links a:hover, .nav-links a.active { color: var(--ink); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links .special { color: var(--accent); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; position: relative; transition: background .2s; }
+.icon-btn:hover { background: rgba(17,17,17,.06); }
+.badge { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.65rem; font-weight: 700; display: grid; place-items: center; }
+.signin { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; margin-left: 6px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.88rem; font-weight: 600; }
+.signin:hover { background: #000; }
+.menu-btn { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 64px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.02; letter-spacing: -0.03em; margin: 18px 0 24px; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero h1 .scribble { font-family: var(--hand); font-size: 1.05em; position: relative; white-space: nowrap; }
+.hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 470px; margin-bottom: 34px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 40px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.hero-stats strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1; }
+.hero-stats span { font-size: 0.82rem; color: var(--muted); }
+.hero-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px; gap: 16px; }
+.hero-art figure { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+.hero-art figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.hero-art figure:hover img { transform: scale(1.06); }
+.hero-art .tall { grid-row: span 2; }
+.hero-tag { position: absolute; left: -26px; bottom: 34px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow-lg); display: flex; gap: 12px; align-items: center; }
+.hero-tag .dot { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 1.1rem; }
+.hero-tag small { display: block; color: var(--muted); font-size: 0.75rem; }
+.hero-tag b { font-size: 0.92rem; }
+
+/* ---------- Marquee ---------- */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: #fff; }
+.marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 30s linear infinite; font-family: var(--serif); font-size: 1.5rem; font-style: italic; color: var(--ink-2); }
+.marquee-track span::before { content: '✦'; font-style: normal; color: var(--accent); margin-right: 48px; font-size: 1rem; vertical-align: middle; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* ---------- Gallery ---------- */
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); transition: all .2s; }
+.chip:hover { border-color: var(--ink); color: var(--ink); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.art-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .35s, box-shadow .35s; }
+.art-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.art-media { position: relative; aspect-ratio: 4 / 5; background: #f4f3f1; overflow: hidden; }
+.art-media img { width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform .6s; }
+.art-card:hover .art-media img { transform: scale(1.04); }
+.pill { position: absolute; top: 14px; left: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); font-size: 0.7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pill.sold { left: auto; right: 14px; background: var(--ink); color: #fff; }
+.wish { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: var(--shadow); opacity: 0; transform: translateY(-6px); transition: all .25s; }
+.art-card:hover .wish { opacity: 1; transform: none; }
+.wish.on { color: var(--accent); opacity: 1; transform: none; }
+.quick-add { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: center; gap: 8px; opacity: 0; transform: translateY(12px); transition: all .3s; }
+.art-card:hover .quick-add { opacity: 1; transform: none; }
+.quick-add.added { background: #15803d; }
+.art-info { padding: 18px 20px 22px; }
+.art-info h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
+.art-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
+.art-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.price { font-weight: 700; font-size: 1.15rem; }
+.rating { font-size: 0.82rem; color: var(--ink-2); display: flex; align-items: center; gap: 4px; }
+.rating i { color: #f59e0b; }
+
+/* ---------- Artists ---------- */
+.artists { background: #fff; }
+.artist-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.artist { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; gap: 18px; align-items: center; transition: border-color .25s, transform .25s; }
+.artist:hover { border-color: var(--ink); transform: translateY(-3px); }
+.avatar { width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 1.6rem; color: #fff; }
+.artist h4 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
+.artist p { font-size: 0.86rem; color: var(--muted); }
+.artist .count { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-top: 4px; }
+
+/* ---------- Custom art band ---------- */
+.custom-band { background: var(--ink); color: #fff; border-radius: 32px; padding: 72px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; position: relative; overflow: hidden; }
+.custom-band::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(194,65,12,.45), transparent 70%); }
+.custom-band h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; margin: 14px 0 18px; }
+.custom-band h2 em { color: #fdba74; }
+.custom-band p { color: #a1a1aa; max-width: 460px; }
+.steps { display: grid; gap: 14px; position: relative; z-index: 1; }
+.step { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.step b { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex-shrink: 0; }
+.step span { font-size: 0.9rem; color: #d4d4d8; }
+.btn-light { background: #fff; color: var(--ink); margin-top: 30px; }
+.btn-light:hover { transform: translateY(-2px); }
+
+/* ---------- Reviews ---------- */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.review { background: #fff; border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px; }
+.review .stars { color: #f59e0b; letter-spacing: 2px; }
+.review blockquote { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; color: var(--ink-2); flex: 1; }
+.review footer { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.review footer img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+.review footer small { color: var(--muted); display: block; font-size: 0.78rem; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: #a1a1aa; padding: 80px 0 30px; margin-top: 96px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 48px; }
+.footer .logo { color: #fff; font-size: 2.4rem; }
+.footer h5 { color: #fff; font-size: 0.85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+.footer ul { list-style: none; display: grid; gap: 10px; font-size: 0.92rem; }
+.footer a:hover { color: #fff; }
+.newsletter { display: flex; margin-top: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 5px; }
+.newsletter input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: #fff; padding: 0 16px; font: inherit; font-size: 0.9rem; }
+.newsletter button { background: #fff; color: var(--ink); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 0.85rem; }
+.socials { display: flex; gap: 10px; margin-top: 20px; }
+.socials a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); display: grid; place-items: center; }
+.socials a:hover { background: #fff; color: var(--ink); }
+.footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; font-size: 0.82rem; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Floating chat + toast ---------- */
+.chat-fab { position: fixed; right: 24px; bottom: 24px; width: 58px; height: 58px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.4rem; display: grid; place-items: center; box-shadow: var(--shadow-lg); z-index: 40; transition: transform .2s; }
+.chat-fab:hover { transform: scale(1.08); }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: 14px 22px; border-radius: 999px; font-size: 0.9rem; display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow-lg); transition: transform .4s cubic-bezier(.16,1,.3,1), visibility .4s; z-index: 60; visibility: hidden; }
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+.toast i { color: #4ade80; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+    .nav-links { position: fixed; inset: 76px 0 auto; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 20px; transform: translateY(-120%); transition: transform .35s; }
+    .nav-links.open { transform: none; }
+    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .nav-links a::after { display: none; }
+    .menu-btn { display: grid; }
+    .signin span { display: none; }
+    .signin { padding: 10px; }
+    .hero-grid, .custom-band { grid-template-columns: 1fr; }
+    .hero-tag { left: 12px; }
+    .artist-row, .reviews { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .custom-band { padding: 44px 28px; border-radius: 24px; }
+    .section { padding: 72px 0; }
+}
+@media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero-art { grid-template-rows: 170px 170px; }
+    .hero-stats { gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    /* touch screens: always show the card actions */
+    .quick-add, .wish { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<header class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="logo">Fenaria ☘︎</a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#" class="active">Shop</a>
+            <a href="#artists">Artists</a>
+            <a href="#custom">Custom Art</a>
+            <a href="#">Orders</a>
+            <a href="#reviews" class="special"><i class="bi bi-stars"></i> Happy Customers</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" aria-label="Search"><i class="bi bi-search"></i></button>
+            <button class="icon-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+            <button class="icon-btn" aria-label="Bag"><i class="bi bi-bag"></i><span class="badge" id="bagCount">2</span></button>
+            <a href="#" class="signin"><i class="bi bi-person"></i><span>Sign in</span></a>
+            <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><i class="bi bi-list"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="reveal">
+            <span class="eyebrow">Handmade · Original · One of a kind</span>
+            <h1>Discover art that speaks <em>without</em> <span class="scribble">words.</span></h1>
+            <p class="lead">Original sketches and paintings from independent artists — or commission a portrait made just for you.</p>
+            <div class="hero-cta">
+                <a href="#gallery" class="btn btn-dark">Explore the collection <i class="bi bi-arrow-right"></i></a>
+                <a href="#custom" class="btn btn-ghost">Commission a piece</a>
+            </div>
+            <div class="hero-stats">
+                <div><strong>120+</strong><span>Original artworks</span></div>
+                <div><strong>3</strong><span>Featured artists</span></div>
+                <div><strong>4.9★</strong><span>Customer rating</span></div>
+            </div>
+        </div>
+        <div class="hero-art reveal">
+            <figure class="tall"><img src="../frontend/public/images/arts/krishna-1.jpg" alt="Krishna sketch"></figure>
+            <figure><img src="../frontend/public/images/arts/ganpati-1.jpg" alt="Ganpati painting"></figure>
+            <figure><img src="../frontend/public/images/arts/mahadev-1.jpg" alt="Mahadev painting"></figure>
+            <div class="hero-tag">
+                <span class="dot"><i class="bi bi-brush"></i></span>
+                <div><small>New this week</small><b>Krishna · by Riya Shah</b></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        <span>Religious</span><span>Portraits</span><span>Nature</span><span>Charcoal</span><span>Watercolour</span><span>Custom Commissions</span>
+        <span>Religious</span><span>Portraits</span><span>Nature</span><span>Charcoal</span><span>Watercolour</span><span>Custom Commissions</span>
+    </div>
+</div>
+
+<!-- ========== GALLERY ========== -->
+<section class="section" id="gallery">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">The Collection</span>
+                <h2 class="section-title">Explore our <em>masterpieces</em></h2>
+            </div>
+            <div class="chips" id="chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="religious">Religious</button>
+                <button class="chip" data-filter="portrait">Portrait</button>
+                <button class="chip" data-filter="nature">Nature</button>
+            </div>
+        </div>
+
+        <div class="grid" id="grid">
+            <article class="art-card reveal" data-cat="religious">
+                <div class="art-media">
+                    <span class="pill">Religious</span>
+                    <button class="wish" aria-label="Save"><i class="bi bi-heart"></i></button>
+                    <img src="../frontend/public/images/arts/ganpati-1.jpg" alt="Ganpati Bappa">
+                    <button class="quick-add"><i class="bi bi-bag-plus"></i> Add to bag</button>
+                </div>
+                <div class="art-info">
+                    <h3>Ganpati Bappa</h3>
+                    <div class="art-meta"><span>Riya Shah</span><span>Painting · A4</span></div>
+                    <div class="art-bottom"><span class="price">₹1,499</span><span class="rating"><i class="bi bi-star-fill"></i> 4.5 (12)</span></div>
+                </div>
+            </article>
+            <article class="art-card reveal" data-cat="religious">
+                <div class="art-media">
+                    <span class="pill">Religious</span>
+                    <button class="wish" aria-label="Save"><i class="bi bi-heart"></i></button>
+                    <img src="../frontend/public/images/arts/krishna-1.jpg" alt="Krishna">
+                    <button class="quick-add"><i class="bi bi-bag-plus"></i> Add to bag</button>
+                </div>
+                <div class="art-info">
+                    <h3>Krishna</h3>
+                    <div class="art-meta"><span>Riya Shah</span><span>Sketch · A3</span></div>
+                    <div class="art-bottom"><span class="price">₹1,799</span><span class="rating"><i class="bi bi-star-fill"></i> 4.8 (9)</span></div>
+                </div>
+            </article>
+            <article class="art-card reveal" data-cat="religious">
+                <div class="art-media">
+                    <span class="pill">Religious</span>
+                    <button class="wish" aria-label="Save"><i class="bi bi-heart"></i></button>
+                    <img src="../frontend/public/images/arts/shiva-1.jpg" alt="Shiva">
+                    <button class="quick-add"><i class="bi bi-bag-plus"></i> Add to bag</button>
+                </div>
+                <div class="art-info">
+                    <h3>Shiva</h3>
+                    <div class="art-meta"><span>Meera Joshi</span><span>Painting · A4</span></div>
+                    <div class="art-bottom"><span class="price">₹1,599</span><span class="rating"><i class="bi bi-star-fill"></i> 4.6 (7)</span></div>
+                </div>
+            </article>
+            <article class="art-card reveal" data-cat="portrait">
+                <div class="art-media">
+                    <span class="pill">Portrait</span>
+                    <span class="pill sold">Sold out</span>
+                    <img src="../frontend/public/images/arts/virat-kohli-1.jpg" alt="Virat Kohli" style="filter: grayscale(.4); opacity: .8">
+                </div>
+                <div class="art-info">
+                    <h3>Virat Kohli</h3>
+                    <div class="art-meta"><span>Aarav Patel</span><span>Sketch · A3</span></div>
+                    <div class="art-bottom"><span class="price" style="color: var(--muted)">₹2,499</span><span class="rating"><i class="bi bi-star-fill"></i> 4.9 (21)</span></div>
+                </div>
+            </article>
+            <article class="art-card reveal" data-cat="religious">
+                <div class="art-media">
+                    <span class="pill">Religious</span>
+                    <button class="wish" aria-label="Save"><i class="bi bi-heart"></i></button>
+                    <img src="../frontend/public/images/arts/mahadev-1.jpg" alt="Mahadev">
+                    <button class="quick-add"><i class="bi bi-bag-plus"></i> Add to bag</button>
+                </div>
+                <div class="art-info">
+                    <h3>Mahadev</h3>
+                    <div class="art-meta"><span>Riya Shah</span><span>Painting · A3</span></div>
+                    <div class="art-bottom"><span class="price">₹1,999</span><span class="rating"><i class="bi bi-star-fill"></i> 5.0 (4)</span></div>
+                </div>
+            </article>
+        </div>
+
+        <div style="text-align:center; margin-top: 48px;" class="reveal">
+            <a href="#" class="link-arrow">View all artworks <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ARTISTS ========== -->
+<section class="section artists" id="artists">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">The Makers</span>
+                <h2 class="section-title">Meet our <em>artists</em></h2>
+            </div>
+            <a href="#" class="link-arrow">All artists <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="artist-row">
+            <a href="#" class="artist reveal">
+                <span class="avatar" style="background:#9f1239">R</span>
+                <div><h4>Riya Shah</h4><p>Spiritual paintings in warm tones.</p><div class="count">3 artworks</div></div>
+            </a>
+            <a href="#" class="artist reveal">
+                <span class="avatar" style="background:#1e3a8a">A</span>
+                <div><h4>Aarav Patel</h4><p>Pencil and charcoal portraits.</p><div class="count">1 artwork</div></div>
+            </a>
+            <a href="#" class="artist reveal">
+                <span class="avatar" style="background:#c2410c">M</span>
+                <div><h4>Meera Joshi</h4><p>Colourful custom portraits.</p><div class="count">1 artwork</div></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CUSTOM ART ========== -->
+<section class="section" id="custom">
+    <div class="container">
+        <div class="custom-band reveal">
+            <div style="position:relative; z-index:1">
+                <span class="eyebrow" style="color:#fdba74">Commission</span>
+                <h2>Your photo, turned into a <em>hand-drawn</em> keepsake.</h2>
+                <p>Share a reference photo, pick a size and style, and one of our artists brings it to life. Cash on delivery, from ₹1,000.</p>
+                <a href="#" class="btn btn-light">Start your custom art <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="steps">
+                <div class="step"><b>1</b><span>Upload your reference photo</span></div>
+                <div class="step"><b>2</b><span>Choose size (A4 · A3 · A2) and style</span></div>
+                <div class="step"><b>3</b><span>An artist sketches it, you track progress</span></div>
+                <div class="step"><b>4</b><span>Delivered to your door — pay on delivery</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="section" id="reviews" style="padding-top: 0">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">Happy Customers</span>
+                <h2 class="section-title">Voices of our <em>arts</em></h2>
+            </div>
+        </div>
+        <div class="reviews">
+            <article class="review reveal">
+                <div class="stars">★★★★★</div>
+                <blockquote>“Beautiful work — the colours are so vibrant. It is the first thing guests notice in our living room.”</blockquote>
+                <footer><img src="../frontend/public/images/arts/ganpati-1.jpg" alt=""><div><b>Kavya M.</b><small>Ganpati Bappa · Ahmedabad</small></div></footer>
+            </article>
+            <article class="review reveal">
+                <div class="stars">★★★★★</div>
+                <blockquote>“The portrait captured every detail of my father's photo. Packed with care and arrived on time.”</blockquote>
+                <footer><img src="../frontend/public/images/arts/krishna-1.jpg" alt=""><div><b>Rohan D.</b><small>Custom portrait · Mumbai</small></div></footer>
+            </article>
+            <article class="review reveal">
+                <div class="stars">★★★★☆</div>
+                <blockquote>“Lovely sketch and great communication from the artist through every step of the order.”</blockquote>
+                <footer><img src="../frontend/public/images/arts/shiva-1.jpg" alt=""><div><b>Ananya S.</b><small>Shiva · Pune</small></div></footer>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="logo">Fenaria ☘︎</div>
+                <p style="margin-top:14px; max-width: 280px; font-size: .92rem">Original, handmade art from independent artists. Every piece tells a story.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5>Shop</h5>
+                <ul><li><a href="#">All artworks</a></li><li><a href="#">Religious</a></li><li><a href="#">Portraits</a></li><li><a href="#">Custom art</a></li></ul>
+            </div>
+            <div>
+                <h5>Help</h5>
+                <ul><li><a href="#">My orders</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping</a></li><li><a href="#">Contact us</a></li></ul>
+            </div>
+            <div>
+                <h5>Stay in the loop</h5>
+                <p style="font-size:.9rem">New artworks and studio stories, once a month.</p>
+                <form class="newsletter" onsubmit="event.preventDefault(); showToast('Thanks for subscribing!')">
+                    <input type="email" placeholder="Your email" aria-label="Email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Fenaria. All rights reserved.</span>
+            <span>Made with ♥ for art lovers</span>
+        </div>
+    </div>
+</footer>
+
+<button class="chat-fab" aria-label="Ask Fenaria"><i class="bi bi-chat-heart"></i></button>
+<div class="toast" id="toast" role="status"><i class="bi bi-check-circle-fill"></i><span id="toastText"></span></div>
+
+<script>
+// Demo-only interactions for the design concept
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
+
+document.getElementById('menuBtn').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+
+let toastTimer;
+function showToast(text) {
+    document.getElementById('toastText').textContent = text;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+let bag = 2;
+document.querySelectorAll('.quick-add').forEach((btn) => btn.onclick = () => {
+    if (btn.classList.contains('added')) return;
+    btn.classList.add('added');
+    btn.innerHTML = '<i class="bi bi-check2"></i> In your bag';
+    document.getElementById('bagCount').textContent = ++bag;
+    showToast(btn.closest('.art-card').querySelector('h3').textContent + ' added to your bag');
+});
+
+document.querySelectorAll('.wish').forEach((w) => w.onclick = () => {
+    w.classList.toggle('on');
+    w.innerHTML = w.classList.contains('on') ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+});
+
+document.getElementById('chips').onclick = (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+    document.querySelectorAll('#grid .art-card').forEach((card) => {
+        card.style.display = chip.dataset.filter === 'all' || card.dataset.cat === chip.dataset.filter ? '' : 'none';
+    });
+};
+
+// Fade sections in as they scroll into view
+const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

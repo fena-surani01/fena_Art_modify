@@ -5,7 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "seed": "node seedArts.js",
+    "seed:admin": "node seedAdmin.js",
+    "seed:demo": "node seedDemo.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

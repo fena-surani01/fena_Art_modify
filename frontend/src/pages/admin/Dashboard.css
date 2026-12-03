@@ -1,0 +1,80 @@
+/* Dashboard-only styles, ported from the inline <style> of Art/admin/views/dashboard.ejs
+   (blue #294A70 swapped for #212529). Scoped under .admin-page. */
+
+.admin-page .dash-card {
+    background: #fff;
+    border: 1px solid rgba(33, 37, 41, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-page .dash-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(33, 37, 41, 0.12);
+}
+
+.admin-page .dash-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: rgba(33, 37, 41, 0.05);
+    color: #212529;
+    flex-shrink: 0;
+}
+
+.admin-page .dash-kpi-side {
+    width: 25%;
+    background: rgba(33, 37, 41, 0.08);
+    font-size: 1.8rem;
+    color: #212529;
+}
+
+.admin-page .dash-section {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #212529;
+    display: inline-block;
+}
+
+.admin-page .dash-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0;
+}
+
+.admin-page .dash-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-page .dash-mini-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.admin-page .dash-tile {
+    background: #F5F5F5;
+    border: 1px solid #E5E7EB;
+}
+
+.admin-page .dash-spin {
+    display: inline-block;
+    animation: dash-spin 0.6s linear infinite;
+}
+
+@keyframes dash-spin {
+    to { transform: rotate(360deg); }
+}

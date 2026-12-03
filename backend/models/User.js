@@ -53,7 +53,12 @@ const userSchema = new mongoose.Schema({
     is_online: {
         type: Boolean,
         default: false
-    }
+    },
+    // Artist-only fields (old MySQL `artists` table); empty for customers/admins
+    gender: { type: String, trim: true, default: '' },
+    description: { type: String, trim: true, default: '' },
+    salary: { type: Number, default: 0 },
+    join_date: { type: Date }
 }, {
     timestamps: true
 });

@@ -3,12 +3,14 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 
-const Login = () => {
+// `admin` = admin panel sign in (/admin/login): adds the Admin/Artist role select, hides Sign Up
+const Login = ({ admin = false }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const { login } = useAuth();
 
     const [formData, setFormData] = useState({
+        role: 'admin',
         email: '',
         password: ''
     });
@@ -16,7 +18,7 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    const from = location.state?.from?.pathname || '/';
+    const from = location.state?.from?.pathname || (admin ? '/admin/dashboard' : '/');
 
     const handleChange = (e) => {
         setFormData({
@@ -36,7 +38,7 @@ const Login = () => {
         }
 
         setLoading(true);
-        const result = await login(formData.email, formData.password);
+        const result = await login(formData.email, formData.password, admin ? formData.role : 'customer');
         setLoading(false);
 
         if (result.success) {
@@ -108,7 +110,7 @@ const Login = () => {
                     letterSpacing: '-0.3px',
                     color: '#FFFFFF'
                 }}>
-                    Sign In
+                    {admin ? 'Art Office' : 'Sign In'}
                 </h3>
 
                 <p style={{
@@ -117,8 +119,23 @@ const Login = () => {
                     color: 'rgba(255, 255, 255, 0.75)',
                     marginBottom: '26px'
                 }}>
-                    Sign in to your account
+                    {admin ? 'Sign in to the admin panel' : 'Sign in to your account'}
                 </p>
+
+                {/* Success Banner (after sign up) */}
+                {location.state?.registered && !error && (
+                    <div style={{
+                        padding: '12px 14px',
+                        marginBottom: '20px',
+                        borderRadius: '8px',
+                        background: 'rgba(42, 157, 143, 0.25)',
+                        border: '1px solid rgba(42, 157, 143, 0.5)',
+                        color: '#FFFFFF',
+                        fontSize: '13px'
+                    }}>
+                        {location.state.registered}
+                    </div>
+                )}
 
                 {/* Error Banner */}
                 {error && (
@@ -140,6 +157,31 @@ const Login = () => {
                 )}
 
                 <form onSubmit={handleSubmit}>
+                    {/* Login As (admin panel only) */}
+                    {admin && (
+                        <select
+                            name="role"
+                            value={formData.role}
+                            onChange={handleChange}
+                            aria-label="Login as"
+                            style={{
+                                width: '100%',
+                                height: '56px',
+                                background: 'rgba(255, 255, 255, 0.07)',
+                                border: '1px solid rgba(255, 255, 255, 0.16)',
+                                color: '#FFFFFF',
+                                fontSize: '15px',
+                                borderRadius: '8px',
+                                marginBottom: '20px',
+                                padding: '0 18px',
+                                outline: 'none'
+                            }}
+                        >
+                            <option value="admin" style={{ color: '#000' }}>Login as Admin</option>
+                            <option value="artist" style={{ color: '#000' }}>Login as Artist</option>
+                        </select>
+                    )}
+
                     {/* Email Input */}
                     <input
                         type="email"
@@ -257,7 +299,7 @@ const Login = () => {
                 </form>
 
                 {/* Footer text matching the exact original */}
-                <div style={{
+                {!admin && <div style={{
                     textAlign: 'center',
                     fontSize: '13px',
                     marginTop: '22px',
@@ -276,7 +318,7 @@ const Login = () => {
                     >
                         Sign Up
                     </Link>
-                </div>
+                </div>}
             </div>
         </div>
     );

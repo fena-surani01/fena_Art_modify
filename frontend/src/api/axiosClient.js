@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { tokenKey, userKey } from './authStorage';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -12,7 +13,7 @@ const axiosClient = axios.create({
 // Request interceptor: Automatically attach token if available
 axiosClient.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('fenaria_token');
+        const token = localStorage.getItem(tokenKey());
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -28,9 +29,9 @@ axiosClient.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             // If token invalid, clear local storage
             const currentPath = window.location.pathname;
-            if (currentPath !== '/login' && currentPath !== '/staff/login') {
-                localStorage.removeItem('fenaria_token');
-                localStorage.removeItem('fenaria_user');
+            if (currentPath !== '/login' && currentPath !== '/admin/login') {
+                localStorage.removeItem(tokenKey());
+                localStorage.removeItem(userKey());
             }
         }
         return Promise.reject(error);

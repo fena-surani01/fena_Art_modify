@@ -47,7 +47,7 @@ const Register = () => {
         setLoading(false);
 
         if (result.success) {
-            navigate('/', { replace: true });
+            navigate('/login', { replace: true, state: { registered: result.message } });
         } else {
             setError(result.message || 'Registration failed.');
         }

@@ -1,0 +1,278 @@
+/* "Ask Fenaria" support widget, ported from Art/user/views/partials/footer.ejs */
+.home-page .support-widget-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1060;
+}
+
+.home-page .support-btn {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    float: right;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+    color: white;
+    font-size: 2.2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: floating-chat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.home-page .support-btn::before,
+.home-page .support-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%;
+    background: rgba(33, 37, 41, 0.4);
+    z-index: -1;
+    animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.home-page .support-btn::after {
+    animation-delay: 1.25s;
+}
+
+@keyframes floating-chat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+.home-page .support-btn:hover {
+    animation: none;
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #111 0%, #222 100%);
+}
+
+/* Typing Indicator */
+.home-page .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 2px;
+}
+
+.home-page .typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background-color: #6c757d;
+    border-radius: 50%;
+    animation: wave 1.3s linear infinite;
+}
+
+.home-page .typing-indicator span:nth-child(2) { animation-delay: -1.1s; }
+.home-page .typing-indicator span:nth-child(3) { animation-delay: -0.9s; }
+
+@keyframes wave {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+}
+
+.home-page .support-panel {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    width: 500px; /* customer pages are zoomed 0.9 → ~450px on screen */
+    max-width: calc(100vw - 40px);
+    height: 780px;
+    max-height: calc(100vh - 130px);
+    background: #f8f9fa;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0);
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    opacity: 0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 576px) {
+    .home-page .support-widget-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    .home-page .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+    .home-page .support-panel {
+        right: 15px;
+        left: 15px;
+        bottom: 85px;
+        width: auto;
+        max-width: none;
+        height: calc(100vh - 110px);
+        max-height: 550px;
+        border-radius: 16px;
+    }
+}
+
+.home-page .support-panel.show {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.home-page .support-header {
+    border-bottom: 3px solid #ffc107;
+}
+
+.home-page .support-title {
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem;
+}
+
+.home-page .support-body {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.home-page .support-message {
+    max-width: 85%;
+    word-break: break-word;
+}
+
+.home-page .support-message.user-msg { border-bottom-right-radius: 0 !important; }
+.home-page .support-message.bot-msg { border-bottom-left-radius: 0 !important; }
+
+.home-page .send-btn {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+/* Scrollbar for support panel */
+.home-page .support-body::-webkit-scrollbar { width: 6px; }
+.home-page .support-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+.home-page .support-body::-webkit-scrollbar-thumb:hover { background: #555; }
+
+.home-page .hover-white { transition: color 0.2s; }
+.home-page .hover-white:hover { color: white !important; }
+
+/* ---------- Support panel: Home / Messages / Help (MongoDB-style help widget) ---------- */
+.home-page .support-panel { background: #f4f4f5; }
+.home-page .sp-content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.home-page .sp-scroll { flex: 1; overflow-y: auto; }
+.home-page .sp-scroll::-webkit-scrollbar { width: 6px; }
+.home-page .sp-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+.home-page .sp-close {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, 0.12); color: #fff;
+    display: grid; place-items: center; font-size: 0.8rem;
+}
+.home-page .sp-close:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Hero header (Home tab) */
+.home-page .sp-hero {
+    background: radial-gradient(circle at 85% 0%, #3f3f46 0%, transparent 55%), linear-gradient(160deg, #111 0%, #262626 100%);
+    color: #fff;
+    padding: 22px 24px 70px;
+}
+.home-page .sp-brand { font-family: 'Caveat', cursive; font-size: 1.7rem; line-height: 1; }
+.home-page .sp-avatars { display: flex; margin-right: 44px; }
+.home-page .sp-avatars span {
+    width: 34px; height: 34px; border-radius: 50%; margin-left: -8px;
+    border: 2px solid #1c1c1c; background: #fff; color: #111;
+    display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
+}
+.home-page .sp-avatars span:nth-child(2) { background: #ffc107; }
+.home-page .sp-avatars span:nth-child(3) { background: #d4d4d8; }
+.home-page .sp-hero h3 { font-weight: 700; font-size: 1.55rem; line-height: 1.3; margin: 34px 0 0; }
+
+/* Cards list, overlapping the hero like the reference */
+.home-page .sp-cards { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; margin-top: -48px; }
+.home-page .sp-bar + .sp-cards, .home-page .sp-cards:first-child { margin-top: 0; padding-top: 16px; }
+.home-page .sp-card {
+    display: block; width: 100%; text-align: left;
+    background: #fff; border: none; border-radius: 14px;
+    padding: 14px 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    color: #212529; overflow: hidden;
+}
+.home-page button.sp-card { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.home-page button.sp-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+.home-page .sp-status { display: flex; align-items: center; gap: 14px; }
+.home-page .sp-status b { display: block; font-size: 0.92rem; }
+.home-page .sp-status small, .home-page .sp-muted { color: #71717a; font-size: 0.78rem; }
+.home-page .sp-status > .bi-chevron-right { color: #71717a; }
+.home-page .sp-status-icon {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-size: 1.05rem;
+}
+.home-page .sp-status-icon.bg-warning { color: #212529; }
+.home-page .sp-send { color: #212529; font-size: 1.1rem; }
+
+/* Custom art steps */
+.home-page .sp-steps { display: flex; }
+.home-page .sp-step { flex: 1; position: relative; text-align: center; }
+.home-page .sp-step span { display: block; width: 12px; height: 12px; margin: 0 auto 4px; border-radius: 50%; background: #e4e4e7; position: relative; z-index: 1; }
+.home-page .sp-step::before { content: ''; position: absolute; top: 5px; left: -50%; width: 100%; height: 2px; background: #e4e4e7; }
+.home-page .sp-step:first-child::before { display: none; }
+.home-page .sp-step.done span, .home-page .sp-step.done::before { background: #212529; }
+.home-page .sp-step small { font-size: 0.68rem; color: #71717a; }
+.home-page .sp-step.done small { color: #212529; font-weight: 600; }
+
+/* Search + links */
+.home-page .sp-search { display: flex; align-items: center; gap: 10px; margin: 10px; padding: 10px 14px; border-radius: 10px; background: #f4f4f5; }
+.home-page .sp-search input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-weight: 600; font-size: 0.9rem; color: #212529; }
+.home-page .sp-search input::placeholder { color: #212529; }
+.home-page .sp-search .bi-search { color: #212529; }
+.home-page .sp-link {
+    display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 18px; border: none; background: none; text-align: left;
+    font-size: 0.88rem; color: #52525b; text-decoration: none;
+}
+.home-page .sp-link:hover { background: #fafafa; color: #111; }
+.home-page .sp-link i:last-child { color: #212529; font-size: 0.8rem; transition: transform 0.2s; }
+.home-page .sp-empty { padding: 4px 18px 14px; font-size: 0.82rem; color: #71717a; }
+
+/* Help tab */
+.home-page .sp-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 16px 60px 16px 20px; background: #111; color: #fff; min-height: 64px;
+}
+.home-page .sp-bar small { color: #a1a1aa; font-size: 0.75rem; }
+.home-page .sp-bot-avatar { width: 36px; height: 36px; border-radius: 50%; background: #ffc107; color: #111; display: grid; place-items: center; }
+.home-page .sp-icon-btn { border: none; background: none; color: #a1a1aa; font-size: 1rem; }
+.home-page .sp-icon-btn:hover { color: #fff; }
+.home-page .sp-group { padding: 12px 18px 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa; }
+.home-page .sp-faq p { padding: 0 18px 12px; margin: 0; font-size: 0.84rem; color: #52525b; line-height: 1.5; }
+.home-page .sp-faq.open .sp-link { color: #111; font-weight: 600; }
+.home-page .sp-faq.open .sp-link i:last-child { transform: rotate(180deg); }
+
+/* Messages tab: empty state */
+.home-page .sp-welcome { text-align: center; color: #52525b; margin: auto 0; padding: 20px 10px; }
+.home-page .sp-welcome > i { font-size: 2.2rem; color: #212529; }
+.home-page .sp-welcome p { margin: 8px 0 14px; font-size: 0.9rem; }
+
+/* Bottom tab bar */
+.home-page .sp-tabs { display: flex; background: #fff; border-top: 1px solid #e4e4e7; }
+.home-page .sp-tabs button {
+    flex: 1; border: none; background: none; padding: 10px 0 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: #71717a; font-size: 0.8rem; font-weight: 500;
+}
+.home-page .sp-tabs button i { font-size: 1.25rem; }
+.home-page .sp-tabs button.active { color: #111; font-weight: 700; }
+.home-page .sp-tabs button:hover { color: #111; }
+
+/* "Ask a question" stands out as the main action */
+.home-page .sp-card.sp-ask { border: 1.5px solid #212529; }
+.home-page .sp-card.sp-ask:hover { background: #fafafa; }

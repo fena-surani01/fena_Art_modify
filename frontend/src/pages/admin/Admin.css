@@ -1,0 +1,713 @@
+/* Ported from Art/admin/public/css/style.css: blue theme (#1E3A5F) swapped for the
+   customer portal's black/grey. Everything is scoped under .admin-page so it can't
+   leak into customer pages (Vite bundles all CSS globally). */
+
+.admin-page {
+    min-height: 100vh;
+    background: #F5F5F5;
+    color: #212529;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Top navbar */
+.admin-page .top-navbar {
+    height: 68px;
+    background: linear-gradient(to right, #111111, #333333);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1030; /* below Bootstrap modal backdrop (1050) so popups dim it */
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.admin-page .logo {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.admin-page .nav-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.admin-page .nav-icons i {
+    color: white;
+}
+
+.admin-page .icon-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: white;
+}
+
+/* Sidebar */
+.admin-page .sidebar {
+    width: 250px;
+    height: calc(100vh - 68px);
+    position: fixed;
+    top: 68px;
+    left: 0;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+    padding-top: 15px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #212529 #f1f3f5;
+    z-index: 1020;
+}
+
+.admin-page .sidebar-heading {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.admin-page .sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 25px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    color: #212529;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.admin-page .sidebar-link:hover {
+    background: #F1F3F5;
+    color: #212529;
+}
+
+.admin-page .sidebar-link i {
+    margin-right: 10px;
+}
+
+/* Active menu + open dropdown parent */
+.admin-page .sidebar-link.active,
+.admin-page .sidebar-parent:not(.collapsed) {
+    background: #212529;
+    color: white !important;
+}
+
+.admin-page .sidebar-link.active:hover,
+.admin-page .sidebar-parent:not(.collapsed):hover {
+    background: #495057;
+}
+
+.admin-page .sidebar-parent {
+    justify-content: space-between;
+}
+
+.admin-page .menu-arrow {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+/* Submenu */
+.admin-page .submenu {
+    background: #F8F9FA;
+    margin: 0 10px 6px;
+    border-radius: 0 0 8px 8px;
+}
+
+.admin-page .submenu a {
+    display: block;
+    padding: 11px 20px 11px 50px;
+    color: #495057;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.admin-page .submenu a:hover {
+    background: #F1F3F5;
+    color: #212529;
+}
+
+.admin-page .submenu a.active {
+    color: #000000;
+    font-weight: 700;
+}
+
+.admin-page .submenu a i {
+    font-size: 0.6rem;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+/* Main content */
+.admin-page .main-content {
+    margin-left: 250px;
+    padding: 20px 35px 90px;
+}
+
+/* Page heading */
+.admin-page .module-title {
+    margin-bottom: 30px;
+}
+
+.admin-page .module-heading {
+    position: relative;
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 50px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    line-height: 60px;
+}
+
+.admin-page .module-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 4px;
+    background: #FC787D;
+    border-radius: 10px;
+    transform: rotate(-1deg);
+}
+
+/* Footer */
+.admin-page .admin-footer {
+    position: fixed;
+    bottom: 0;
+    left: 250px;
+    right: 0;
+    background: white;
+    padding: 14px;
+    text-align: center;
+    color: #6B7280;
+    border-top: 1px solid #E5E7EB;
+}
+
+/* Dashboard stat cards */
+.admin-page .stat-card {
+    background: white;
+    border: none;
+    border-top: 4px solid #212529;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.admin-page .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.admin-page .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #F1F3F5;
+    color: #212529;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.admin-page .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+/* Responsive */
+.admin-page .mobile-menu-toggle {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+@media (max-width: 992px) {
+    .admin-page .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .admin-page .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .admin-page .main-content {
+        margin-left: 0;
+        padding: 20px 15px 90px;
+    }
+
+    .admin-page .admin-footer {
+        left: 0;
+    }
+
+    .admin-page .mobile-menu-toggle {
+        display: inline-block;
+    }
+
+    .admin-page .module-heading {
+        font-size: 35px;
+    }
+}
+
+/* ---------- Shared page styles (tables, forms, buttons) ---------- */
+.admin-page .table-card {
+    background: white;
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.admin-page .table-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.admin-page .table-header h5 {
+    color: #212529;
+    font-weight: 600;
+    margin: 0;
+}
+
+.admin-page .admin-table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.admin-page .admin-table th {
+    background: #F1F3F5;
+    color: #212529;
+    font-weight: 700;
+    padding: 14px 12px;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+.admin-page .admin-table td {
+    padding: 14px 12px;
+    color: #212529;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.admin-page .form-card {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
+}
+
+.admin-page .form-label {
+    color: #212529;
+    font-weight: 600;
+}
+
+.admin-page .form-control,
+.admin-page .form-select {
+    min-height: 45px;
+    border-radius: 8px;
+}
+
+.admin-page .form-control:focus,
+.admin-page .form-select:focus {
+    border-color: #495057;
+    box-shadow: 0 0 6px rgba(33, 37, 41, .2);
+}
+
+.admin-page .submit-btn,
+.admin-page .add-btn {
+    display: inline-block;
+    background: #212529;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.admin-page .submit-btn:hover,
+.admin-page .add-btn:hover {
+    background: #000000;
+    color: white;
+}
+
+.admin-page .submit-btn:disabled {
+    opacity: .6;
+}
+
+.admin-page .action-btn {
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 0 3px;
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.admin-page .edit-btn { background: #E9ECEF; color: #212529; }
+.admin-page .edit-btn:hover { background: #DEE2E6; }
+.admin-page .delete-btn { background: #FFE1E5; color: #D92D3A; }
+.admin-page .delete-btn:hover { background: #FECACA; }
+.admin-page .login-btn { background: #DCFCE7; color: #15803D; }
+.admin-page .login-btn:hover { background: #BBF7D0; }
+
+.admin-page .table-img {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.admin-page .image-preview-box {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.admin-page .preview-img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* ---------- Notification bell ---------- */
+.admin-page .notification-menu {
+    width: 420px;
+    max-width: 92vw;
+    border: 1px solid #E9ECEF;
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    margin-top: 12px !important;
+}
+
+/* Undo the navbar's white icon colour inside the popup */
+.admin-page .notification-menu i {
+    color: inherit;
+    font-size: inherit;
+}
+
+.admin-page .notification-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #212529;
+    color: #fff;
+}
+
+.admin-page .notification-head-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-page .notification-count {
+    background: #dc3545;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+}
+
+.admin-page .notification-mark-all {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #ADB5BD;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.admin-page .notification-mark-all:hover {
+    color: #fff;
+}
+
+.admin-page .notification-list {
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.admin-page .notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #F1F3F5;
+    background: #fff;
+    transition: background 0.2s;
+}
+
+.admin-page .notification-item:last-child {
+    border-bottom: none;
+}
+
+.admin-page .notification-item:hover {
+    background: #F8F9FA;
+}
+
+.admin-page .notification-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--n-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.admin-page .notification-body {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.admin-page .notification-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.admin-page .notification-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #212529;
+}
+
+.admin-page .notification-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: var(--n-color);
+    border: 1px solid var(--n-color);
+}
+
+.admin-page .notification-message {
+    font-size: 0.83rem;
+    color: #495057;
+    line-height: 1.35;
+}
+
+.admin-page .notification-time {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    color: #868E96;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.admin-page .notification-dismiss {
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    color: #ADB5BD;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.admin-page .notification-item:hover .notification-dismiss,
+.admin-page .notification-dismiss:focus-visible {
+    opacity: 1;
+}
+
+.admin-page .notification-dismiss:hover {
+    color: #212529;
+}
+
+/* Touch screens have no hover: always show the dismiss button */
+@media (hover: none) {
+    .admin-page .notification-dismiss { opacity: 1; }
+}
+
+.admin-page .notification-empty {
+    text-align: center;
+    color: #868E96;
+    font-size: 0.85rem;
+    padding: 32px 0;
+}
+
+.admin-page .notification-empty i {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+/* New notification: bell shakes + glows for ~2.5s */
+.admin-page .bell-ringing i {
+    display: inline-block;
+    color: #ffc107;
+    animation: bell-shake 0.5s ease-in-out 5, bell-glow 0.5s ease-in-out 5;
+    transform-origin: top center;
+}
+
+@keyframes bell-shake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg); }
+    40% { transform: rotate(16deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(6deg); }
+}
+
+@keyframes bell-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* Unread notifications waiting: shake + glow for ~2.5s, then rest, repeating every 10s */
+.admin-page .bell-reminder i {
+    display: inline-block;
+    transform-origin: top center;
+    animation: bell-remind 10s ease-in-out infinite;
+}
+
+@keyframes bell-remind {
+    0%, 25%, 100% { transform: rotate(0); color: #fff; opacity: 1; }
+    2.5% { transform: rotate(-18deg); color: #ffc107; }
+    5% { transform: rotate(16deg); opacity: 0.4; }
+    7.5% { transform: rotate(-12deg); color: #ffc107; opacity: 1; }
+    10% { transform: rotate(10deg); opacity: 0.4; }
+    12.5% { transform: rotate(-6deg); color: #ffc107; opacity: 1; }
+    15% { transform: rotate(4deg); opacity: 0.4; }
+    17.5% { transform: rotate(-2deg); color: #ffc107; opacity: 1; }
+    20% { transform: rotate(0); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-page .bell-ringing i { animation: bell-glow 0.5s ease-in-out 5; }
+    .admin-page .bell-reminder i { animation: none; color: #ffc107; }
+}
+
+/* ---------- Profile page (old profile.ejs, blue #294A70 -> #212529) ---------- */
+.admin-page .profile-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid rgba(33, 37, 41, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.admin-page .profile-header {
+    background: linear-gradient(135deg, rgba(33, 37, 41, 0.05) 0%, rgba(73, 80, 87, 0.15) 100%);
+    border-bottom: 1px solid rgba(33, 37, 41, 0.1);
+}
+
+.admin-page .profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #212529, #495057);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(33, 37, 41, 0.3);
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.admin-page .profile-role-badge {
+    background-color: rgba(33, 37, 41, 0.1);
+    color: #212529;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border: 1px solid rgba(33, 37, 41, 0.2);
+}
+
+.admin-page .profile-info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.admin-page .profile-info-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-page .profile-icon-box {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: rgba(33, 37, 41, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #212529;
+}
+
+.admin-page .profile-edit-btn {
+    background-color: #212529;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(33, 37, 41, 0.3);
+    transition: all 0.3s ease;
+}
+
+.admin-page .profile-edit-btn:hover {
+    background-color: #000000;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Toggles/checkboxes follow the black theme instead of Bootstrap blue */
+.admin-page .form-check-input:checked {
+    background-color: #212529;
+    border-color: #212529;
+}
+
+.admin-page .form-check-input:focus {
+    border-color: #495057;
+    box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.2);
+}
+
+/* Phones: keep the top bar on one line (logo, attendance pill, bell, profile, logout) */
+.admin-page .logo { white-space: nowrap; }
+
+@media (max-width: 576px) {
+    .admin-page .top-navbar { padding: 0 14px; }
+    .admin-page .logo { font-size: 24px; }
+    .admin-page .mobile-menu-toggle { margin-right: 10px; }
+    .admin-page .nav-icons { gap: 12px !important; }
+    .admin-page .nav-user-name { display: none; }
+}

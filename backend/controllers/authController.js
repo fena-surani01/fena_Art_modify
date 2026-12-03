@@ -43,16 +43,13 @@ exports.registerCustomer = async (req, res) => {
             city: city || '',
             state: state || '',
             zip_code: zip_code || '',
-            role: 'customer',
-            is_online: true
+            role: 'customer'
         });
 
-        const token = generateToken(user);
-
+        // No token here: the customer must sign in after registering
         res.status(201).json({
             success: true,
-            message: 'Registration successful! Welcome to Fenaria Art Studio.',
-            token,
+            message: 'Registration successful! Please sign in.',
             user
         });
     } catch (error) {
@@ -73,7 +70,8 @@ exports.registerCustomer = async (req, res) => {
 // @access  Public
 exports.loginCustomer = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        // role: 'customer' from the shop login, 'admin' / 'artist' from the admin login
+        const { email, password, role = 'customer' } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({
@@ -82,9 +80,9 @@ exports.loginCustomer = async (req, res) => {
             });
         }
 
-        // Find user by email
+        // Find user by email; an account only signs in through its own portal
         const user = await User.findOne({ email: email.toLowerCase() });
-        if (!user) {
+        if (!user || user.role !== role) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid email or password.'
